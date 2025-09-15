@@ -1,0 +1,79 @@
+Create a modern bill splitting web application similar to Splitwise with the following requirements:
+Core Features
+Authentication System:
+
+Simple signup/login forms with password hashing
+JWT-based authentication for secure sessions
+Clean, modern login/signup UI with smooth transitions
+
+Main Dashboard:
+
+Display all user's groups in a card-based layout
+Each group card shows: group name, icon, member count, and your balance
+Floating action button to create new groups
+Clean, spacious design with subtle animations
+
+Group Creation:
+
+Modal form with group name input
+Icon picker with 20+ colorful, modern icons (use emoji or icon library)
+Add friends section: simple name + email inputs with "Add Another" button
+Store group and member data in database
+
+Group Detail Page:
+
+Header with group name, icon, and member list (avatars with initials)
+Two main sections: Recent Expenses & Balances
+Recent expenses: chronological list showing amount, description, who paid, date
+Smart balance display: clear "You owe" / "You are owed" sections with green/red indicators
+Prominent "Add Expense" button
+
+Add Expense Feature:
+
+Modal form with: amount, description, who paid (dropdown of group members)
+Split options: "Split equally" and "Custom split" with individual amount inputs
+Auto-calculate and validate splits
+Store all expense data and calculate balances in real-time
+
+Technical Requirements
+Backend:
+
+Use Node.js with Express.js
+Integrate Replit Database for data persistence
+Create proper API endpoints for all CRUD operations
+Implement proper authentication middleware
+Database schema for: users, groups, group_members, expenses, expense_splits
+
+Frontend:
+
+Modern HTML, CSS, JavaScript (or React if you prefer)
+Fetch API for backend communication
+Responsive design that works on mobile and desktop
+Modern CSS with smooth animations and micro-interactions
+Clean, minimalist design inspired by modern fintech apps
+
+Database Schema:
+
+Users: id, name, email, password_hash, created_at
+Groups: id, name, icon, created_by, created_at
+Group_members: group_id, user_id, joined_at
+Expenses: id, group_id, amount, description, paid_by, created_at
+Expense_splits: expense_id, user_id, amount, settled
+
+Design Guidelines
+
+Use a clean color palette (whites, soft grays, with one accent color like teal or purple)
+Smooth hover effects and button animations
+Card-based layouts with subtle shadows
+Typography: clean sans-serif font, good hierarchy
+Micro-animations: button presses, modal appearances, loading states
+Mobile-first responsive design
+Generous white space, not cluttered
+
+Key User Flows
+
+Sign up → See empty dashboard → Create first group → Add friends → Add expense → See updated balances
+Login → View groups → Click group → See expenses and balances → Add new expense
+View balances clearly showing who owes what to whom
+
+Use Replit's integrated database for data persistence and create a proper backend API. Focus on beautiful, intuitive UI with smooth animations rather than complex features. Keep it simple but polished.
