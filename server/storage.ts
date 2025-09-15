@@ -84,7 +84,7 @@ export class DatabaseStorage implements IStorage {
         icon: groups.icon,
         createdBy: groups.createdBy,
         createdAt: groups.createdAt,
-        memberCount: sql<number>`count(distinct ${groupMembers.userId})`,
+        memberCount: sql<number>`(SELECT COUNT(*) FROM ${groupMembers} gm2 WHERE gm2.group_id = ${groups.id})`,
       })
       .from(groups)
       .innerJoin(groupMembers, eq(groups.id, groupMembers.groupId))

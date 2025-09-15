@@ -5,7 +5,9 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertGroupSchema, insertExpenseSchema, insertExpenseSplitSchema } from "@shared/schema";
 import { z } from "zod";
 
-const createGroupWithMembersSchema = insertGroupSchema.extend({
+const createGroupWithMembersSchema = insertGroupSchema.omit({
+  createdBy: true,
+}).extend({
   members: z.array(z.object({
     name: z.string().min(1),
     email: z.string().email(),
